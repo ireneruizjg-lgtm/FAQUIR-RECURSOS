@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQUIR — SEFH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #f0f3f8;
+    --surface: #ffffff;
+    --card:    #f7f9fc;
+    --border:  #dde2ec;
+    --border2: #c8d0e0;
+    --navy:    #0c3659;
+    --navy2:   #1a4f7a;
+    --text:    #1a2233;
+    --mid:     #4a5568;
+    --muted:   #8896b0;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 1px 8px rgba(12,54,89,0.06);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 34px; height: 34px; background: var(--navy);
+    border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .logo-mark svg { width: 17px; height: 17px; stroke: white; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+  .logo-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 3px; color: var(--navy); text-transform: uppercase; }
+  .logo-sep { width: 1px; height: 20px; background: var(--border2); margin: 0 2px; }
+  .logo-sub { font-size: 10.5px; color: var(--muted); max-width: 280px; line-height: 1.35; }
+  .tag-sefh {
+    font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--navy2);
+    border: 1px solid var(--border2); border-radius: 4px; padding: 4px 10px; background: var(--card);
+  }
+  .search-wrap { position: relative; }
+  .search-wrap input {
+    background: var(--card); border: 1px solid var(--border2); border-radius: 6px;
+    padding: 7px 34px 7px 14px; color: var(--text); font-family: 'Inter', sans-serif;
+    font-size: 12px; outline: none; width: 220px; transition: border-color 0.2s, width 0.3s;
+  }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-wrap input:focus { border-color: #3b82f6; width: 260px; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+  .search-wrap .s-ico { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; }
+
+  /* HERO */
+  .hero { background: var(--navy); padding: 52px 48px 48px; position: relative; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 55% 70% at 90% 50%, rgba(59,130,246,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse 35% 50% at 5% 85%, rgba(249,115,22,0.1) 0%, transparent 60%);
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, black 20%, transparent 85%);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+  .hero-label {
+    font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .hero-label::before { content: ''; width: 24px; height: 1px; background: #f97316; }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(24px, 3.5vw, 38px); font-weight: 700;
+    line-height: 1.1; letter-spacing: -0.8px; color: #fff; margin-bottom: 14px;
+  }
+  .hero h1 span { color: transparent; background: linear-gradient(135deg, #60a5fa, #93c5fd); -webkit-background-clip: text; background-clip: text; }
+  .hero p { font-size: 13.5px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 520px; margin-bottom: 22px; }
+  .update-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 100px;
+    padding: 5px 14px; font-size: 11px; color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04);
+  }
+  .update-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 5px #4ade80; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* MAIN */
+  .main { padding: 36px 48px 72px; }
+  .section-intro { margin-bottom: 22px; display: flex; align-items: center; gap: 14px; }
+  .section-intro-label { font-family: 'Syne', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .section-intro-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border2), transparent); }
+
+  /* GRID */
+  .acc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: start; }
+
+  /* ITEM */
+  .acc-item {
+    border-radius: 14px; overflow: hidden;
+    border: 1.5px solid transparent;
+    transition: box-shadow 0.2s, transform 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .acc-item:hover:not(.open) { box-shadow: 0 6px 18px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .acc-item.open { grid-column: 1 / -1; box-shadow: 0 6px 24px rgba(0,0,0,0.1); }
+
+  /* Color themes */
+  .c1 { background: #eef5ff; border-color: #c7dcff; }
+  .c1 .acc-icon-box { background: #d6e8ff; }
+  .c1 .acc-icon-box svg { stroke: #2563eb; }
+  .c1 .acc-trigger:hover { background: #e4effe; }
+  .c1.open { border-color: #a8c8fc; }
+  .c1 .acc-panel { background: #f5f9ff; border-top: 1.5px solid #c7dcff; }
+
+  .c2 { background: #f3f0ff; border-color: #d4c8ff; }
+  .c2 .acc-icon-box { background: #e4deff; }
+  .c2 .acc-icon-box svg { stroke: #7c3aed; }
+  .c2 .acc-trigger:hover { background: #ece7ff; }
+  .c2.open { border-color: #bfaaf8; }
+  .c2 .acc-panel { background: #f9f7ff; border-top: 1.5px solid #d4c8ff; }
+
+  .c3 { background: #f0faf5; border-color: #b8e8d0; }
+  .c3 .acc-icon-box { background: #c9f0df; }
+  .c3 .acc-icon-box svg { stroke: #059669; }
+  .c3 .acc-trigger:hover { background: #e3f7ed; }
+  .c3.open { border-color: #93d9bb; }
+  .c3 .acc-panel { background: #f5fdf9; border-top: 1.5px solid #b8e8d0; }
+
+  .c4 { background: #fff8f0; border-color: #fcd9b0; }
+  .c4 .acc-icon-box { background: #fde9c9; }
+  .c4 .acc-icon-box svg { stroke: #d97706; }
+  .c4 .acc-trigger:hover { background: #fef0dc; }
+  .c4.open { border-color: #f9c87a; }
+  .c4 .acc-panel { background: #fffcf7; border-top: 1.5px solid #fcd9b0; }
+
+  .c5 { background: #f0f7ff; border-color: #b8d8f8; }
+  .c5 .acc-icon-box { background: #cce5fc; }
+  .c5 .acc-icon-box svg { stroke: #0369a1; }
+  .c5 .acc-trigger:hover { background: #e2f0fd; }
+  .c5.open { border-color: #90c8f5; }
+  .c5 .acc-panel { background: #f5faff; border-top: 1.5px solid #b8d8f8; }
+
+  .c6 { background: #fffbf0; border-color: #f8e4a0; }
+  .c6 .acc-icon-box { background: #fcedc0; }
+  .c6 .acc-icon-box svg { stroke: #b45309; }
+  .c6 .acc-trigger:hover { background: #fef6d8; }
+  .c6.open { border-color: #f5d46a; }
+  .c6 .acc-panel { background: #fffef5; border-top: 1.5px solid #f8e4a0; }
+
+  .c7 { background: #fff0f3; border-color: #ffc5d0; }
+  .c7 .acc-icon-box { background: #ffdae1; }
+  .c7 .acc-icon-box svg { stroke: #dc2626; }
+  .c7 .acc-trigger:hover { background: #ffe5ea; }
+  .c7.open { border-color: #fca5b4; }
+  .c7 .acc-panel { background: #fff7f8; border-top: 1.5px solid #ffc5d0; }
+
+  .c8 { background: #f0fcfc; border-color: #a8e6e6; }
+  .c8 .acc-icon-box { background: #c2f0f0; }
+  .c8 .acc-icon-box svg { stroke: #0891b2; }
+  .c8 .acc-trigger:hover { background: #dff8f8; }
+  .c8.open { border-color: #7ad8d8; }
+  .c8 .acc-panel { background: #f5fefe; border-top: 1.5px solid #a8e6e6; }
+
+  /* TRIGGER */
+  .acc-trigger {
+    width: 100%; height: 120px;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    padding: 20px 18px 18px;
+    background: none; border: none; cursor: pointer; text-align: left;
+    transition: background 0.15s;
+  }
+  .acc-item.open .acc-trigger { height: auto; border-bottom: none; }
+
+  .acc-icon-box { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .acc-icon-box svg { width: 19px; height: 19px; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .acc-trigger-bottom { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
+  .acc-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.25; letter-spacing: -0.2px; flex: 1; }
+
+  .acc-chevron {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.12); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s, background 0.2s; background: rgba(255,255,255,0.6);
+  }
+  .acc-chevron svg { width: 9px; height: 9px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); background: rgba(255,255,255,0.9); }
+
+  /* PANEL */
+  .acc-panel { display: none; padding: 20px 22px 22px; }
+  .acc-item.open .acc-panel { display: block; }
+
+  /* Links */
+  .link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+  .link-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 11px 13px; border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.07); background: white;
+    text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+  .link-row:hover { border-color: rgba(0,0,0,0.14); box-shadow: 0 2px 10px rgba(0,0,0,0.07); transform: translateY(-1px); }
+  .link-row:hover .l-name { color: var(--navy); }
+
+  .link-row.faquir-featured { grid-column: 1/-1; border-color: rgba(249,115,22,0.35); background: rgba(249,115,22,0.05); padding: 13px 15px; }
+  .link-row.faquir-featured:hover { border-color: #f97316; background: rgba(249,115,22,0.09); }
+  .link-row.faquir-featured .l-name { font-weight: 500; font-size: 12.5px; }
+  .link-row.span-link { grid-column: 1/-1; padding: 13px 15px; }
+  .link-row.span-link .l-name { font-weight: 500; font-size: 12.5px; }
+
+  .l-accent { width: 3px; min-height: 14px; border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+  .l-name { font-size: 11.5px; flex: 1; color: var(--mid); line-height: 1.45; transition: color 0.15s; }
+  .l-tag { font-family: 'Syne', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+
+  .a-blue{background:#2563eb} .tag-blue{background:rgba(37,99,235,0.1);color:#1d4ed8}
+  .a-violet{background:#7c3aed} .tag-violet{background:rgba(124,58,237,0.1);color:#6d28d9}
+  .a-green{background:#059669} .tag-green{background:rgba(5,150,105,0.1);color:#047857}
+  .a-amber{background:#d97706} .tag-amber{background:rgba(217,119,6,0.1);color:#b45309}
+  .a-sky{background:#0369a1} .tag-sky{background:rgba(3,105,161,0.1);color:#0369a1}
+  .a-gold{background:#b45309} .tag-gold{background:rgba(180,83,9,0.1);color:#92400e}
+  .a-rose{background:#dc2626} .tag-rose{background:rgba(220,38,38,0.09);color:#b91c1c}
+  .a-teal{background:#0891b2} .tag-teal{background:rgba(8,145,178,0.09);color:#0e7490}
+  .a-orange{background:#f97316} .tag-orange{background:rgba(249,115,22,0.1);color:#ea580c}
+
+  .acc-item.hidden { display: none; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); background: var(--surface); padding: 22px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-brand { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--navy); }
+  .footer-copy { font-size: 11px; color: var(--muted); }
+  .footer-tag { font-family: 'Syne', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    header { padding: 0 20px; }
+    .logo-sub { display: none; }
+    .hero { padding: 36px 20px 32px; }
+    .main { padding: 24px 20px 48px; }
+    .acc-grid { grid-template-columns: repeat(2, 1fr); }
+    .link-grid { grid-template-columns: 1fr; }
+    footer { padding: 18px 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+  @media (max-width: 520px) {
+    .acc-grid { grid-template-columns: 1fr; }
+    .search-wrap input { width: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 16 16"><path d="M8 1v14M5 3.5 8 1l3 2.5M4 8h8M4 12h8"/></svg></div>
+    <span class="logo-name">FAQUIR</span>
+    <div class="logo-sep"></div>
+    <span class="logo-sub">Grupo de Trabajo SEFH · Atención Farmacéutica al Paciente Quirúrgico</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Buscar recurso..." oninput="filterSearch()">
+      <span class="s-ico">&#9906;</span>
+    </div>
+    <div class="tag-sefh">SEFH</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-label">FAQUIR · Grupo de Trabajo</div>
+    <h1>Recursos para los profesionales<br>sanitarios del <span>área quirúrgica</span></h1>
+    <p>Base de conocimiento centralizada con guías, protocolos y referencias seleccionadas por el grupo de trabajo FAQUIR de la SEFH. Garantizando el uso seguro y eficiente del medicamento en el área quirúrgica.</p>
+    <div class="update-pill"><span class="dot"></span>Última actualización: abril 2025</div>
+  </div>
+</section>
+
+<main class="main">
+  <div class="section-intro">
+    <span class="section-intro-label">Repositorio de recursos</span>
+    <div class="section-intro-line"></div>
+  </div>
+
+  <div class="acc-grid" id="accGrid">
+
+    <!-- 01 azul -->
+    <div class="acc-item c1" data-kw="manejo perioperatorio medicacion cronica biologicos antitrombóticos handbook uptodate inmunosupresores">
+      <button class="acc-trigger" onclick="toggle(this)">
+        <div class="acc-icon-box"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div>
+        <div class="acc-trigger-bottom">
+          <span class="acc-title">Manejo perioperatorio de la medicación</span>
+          <div class="acc-chevron"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+      </button>
+      <div class="acc-panel">
+        <div class="link-grid">
+          <a class="link-row faquir-featured" href="https://www.revistafarmaciahospitalaria.es/es-pdf-S1130634325001072" target="_blank"><div class="l-accent a-orange"></div><span class="l-name">Guía para el manejo perioperatorio de la medicación crónica en pacientes quirúrgicos — Valdeolmillos Carbó et al., Farmacia Hospitalaria, 2025 · Elaborada por FAQUIR</span><span class="l-tag tag-orange">FAQUIR · Nuevo</span></a>
+          <a class="link-row" href="https://periop-handbook.ukclinicalpharmacy.org/drugs/" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Perioperative Handbook — UK Clinical Pharmacy Association (UKCPA)</span><span class="l-tag tag-blue">Handbook</span></a>
+          <a class="link-row" href="https://www.uptodate.com/contents/perioperative-medication-management?search=perioperative%20medication%20management&source=search_result&selectedTitle=1~93&usage_type=default&display_rank=1" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Perioperative Medication Management — UpToDate</span><span class="l-tag tag-blue">UpToDate</span></a>
+          <a class="link-row" href="https://gruposdetrabajo.sefh.es/faquir/images/med-perioperatios/bibliografia/BIBLIOGRAFIA_2016__Handbook_of_perioperative_medicines.pdf" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Handbook of Perioperative Medicines — SEFH FAQUIR, 2016</span><span class="l-tag tag-blue">Handbook</span></a>
+          <a class="link-row" href="https://gruposdetrabajo.sefh.es/faquir/images/med-perioperatios/bibliografia/USO_PRACTICO2020_GUIA_PRACTICA_PARA_EL_MANEJO_PERIOPERATORIO_DE_LA_MEDICACION_CRONICA_EN_EL_PACIENTE_QUIRURGICO_2.pdf" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Guía práctica manejo med. crónica — SEFH FAQUIR, 2020</span><span class="l-tag tag-blue">SEFH</span></a>
+          <a class="link-row" href="https://gruposdetrabajo.sefh.es/faquir/images/med-perioperatios/bibliografia/USO_PRACTICO_2016_Manejo_perioperatorio_de_la_medicacion_cronica_PAI_Junta_de_Andalucia.pdf" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Manejo perioperatorio med. crónica — Junta de Andalucía, 2016</span><span class="l-tag tag-blue">Guía</span></a>
+          <a class="link-row" href="https://www.sefh.es/bibliotecavirtual/guia_inmunosupresores/guia_perioperatorioV3.pdf?ts=20240612111853" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Guía SEFH: inmunosupresores y biológicos en perioperatorio, v3 (2024)</span><span class="l-tag tag-blue">SEFH</span></a>
+          <a class="link-row" href="https://gruposdetrabajo.sefh.es/faquir/images/med-perioperatios/bibliografia/USO_PRACTICO_2020_Farmacos_biologicos.pdf" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Uso práctico fármacos biológicos — SEFH FAQUIR, 2020</span><span class="l-tag tag-blue">SEFH</span></a>
+          <a class="link-row" href="https://gruposdetrabajo.sefh.es/faquir/images/med-perioperatios/bibliografia/USO_PRACTICO_2020_Practical_Guidance_in_Perioperative_Management_of_Immunosupressive_Therapy.pdf" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Practical Guidance: Immunosuppressive Therapy periop. — SEFH FAQUIR, 2020</span><span class="l-tag tag-blue">Internacional</span></a>
+          <a class="link-row" href="https://www.serviciofarmaciamanchacentro.es/ficheros_galerias/60/Manejo%20perioperatorio%20de%20f%C3%A1rmacos%20biol%C3%B3gicos%20en%20pacientes%20con%20enfermedades%20inmunomediadas.pdf" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Manejo perioperatorio fármacos biológicos — H. La Mancha Centro, 2023</span><span class="l-tag tag-blue">Protocolo</span></a>
+          <a class="link-row" href="https://www.revespcardiol.org/es-manejo-perioperatorio-y-periprocedimient-articulo-S0300893218300034-pdf-file" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Consenso SEC/SEDAR/AEC: tratamiento antitrombótico perioperatorio — Rev Esp Cardiol, 2018</span><span class="l-tag tag-blue">Consenso</span></a>
+          <a class="link-row" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6578481/pdf/ABJS-7-220.pdf" target="_blank"><div class="l-accent a-blue"></div><span class="l-name">Preoperative evaluation: biologic therapies — Arch Bone Jt Surg, 2019</span><span class="l-tag tag-blue">Evidencia</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 violeta -->
+    <div class="acc-item c2" data-kw="rol farmaceutico quirurgico competencias encuesta funciones">
+      <button class="acc-trigger" onclick="toggle(this)">
+        <div class="acc-icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/><path d="M17 11l2 2 4-4"/></svg></div>
+        <div class="acc-trigger-bottom">
+          <span class="acc-title">Rol del farmacéutico quirúrgico</span>
+          <div class="acc-chevron"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+      </button>
+      <div class="acc-panel">
+        <div class="link-grid">
+          <a class="link-row" href="https://watermark02.silverchair.com/ajhp_76_12_903.pdf?token=AQECAHi208BE49Ooan9kkhW_Ercy7Dm3ZL_9Cf3qfKAc485ysgAAA1UwggNRBgkqhkiG9w0BBwagggNCMIIDPgIBADCCAzcGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM78umHybdvpMCULbZAgEQgIIDCLJisf5JfGnK-fwhFeXyWlOk770QTlI6i2sbX4v0JAbuH7XVvTmXS05x49GYK6OSPyKUwxVlkjeOfbrGv2N1RpXjnd0tHvPQHYrnPJ_wKaO2_iDm2E5tLpg194TDFawSQc9unGFoq8JaeEfA8ixUNSCUYn45ruDGlEpe8xPvw1UFVVvbFCRJ0zEgXGtqNnl7DjYsjryh4EmOg1tNYE3gVQ5r0VwjV96ijPbNbnewRykaSGAh0Q0FcuAUjZjCa5IuKrpN-58yTCcA6Y-4p6Et65ylhUwr4fG2EUQ3Ib6h5SLRP9a7n4ktUbpNOZQpjZYidQyH0KL4JJ3EzNtvdTuMNsS2Z3RWGl9REGs8LAKeYoNbWfak14uO7lc4SLXrFW-ZBmQN33P1Vd9295NnkDp51gJEmoTIcvJOnEEpxnXktsBAeqeI3BHcXd8nYaPDTuYLY_AHXQz1fXQR7T-ZbWkkIDd1ecf4K8ZWcoSLVTysh0nwuXoyrT2PIHDs33P557dlddJVjwYVMJfyqQBfaKbCQ-qF8O2ycUJrOrdPHmj73YWwdZyIemLhFmnSMoZdVUVUtqGMzP_SwDdypqutMnCvVybM4bPy5fUDTQydmlYmC3A35NZc7wHImerGvdzINBJRhtDmXSWHvNQrX11Igm3raQvM0urXa3ezCuG88dN-fhexIsSyvHCix_5PKIGlXlHn5ajemn3FDTNqlXC283DoWriscXTOw7tb5bThl0IrGnwV6YJRMn4wVVj7fUIBB4rbO2yYbrmo9YSxTOIHxfbMxc0V5IhS75hROyuTMkao8GEJgzN4DbQA0V6PLNOsisPohSm569AO9BgPAtn_aJ-22NqJENmwvt6Y88C26GbzG_HyjpR-UlXOckS-vP0jcIZktlx9GTTSo2Yv_WSR9yxhwNiyNGUNJM5S9EAg10xaZPY2sCt8MAIs_lCwnVJ07kAsadXIq3O9PhW45oyl4HaODUYy62bJzcsOOVjzWYrZoBuBCboExMbgk8EM2w70JdlB9r3L0YcZ04HR" target="_blank"><div class="l-accent a-violet"></div><span class="l-name">Surgical Pharmacist: role and competencies — Am J Health Syst Pharm (AJHP), 2019</span><span class="l-tag tag-violet">Referencia</span></a>
+          <a class="link-row faquir-featured" href="https://gruposdetrabajo.sefh.es/faquir/images/documentos/INFORME%20FAQUIR%20ENCUESTA.pdf" target="_blank"><div class="l-accent a-orange"></div><span class="l-name">Informe encuesta FAQUIR — Situación de la farmacia quirúrgica en España · Elaborado por FAQUIR</span><span class="l-tag tag-orange">FAQUIR</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 verde -->
+    <div class="acc-item c3" data-kw="prehabilitacion cirugia preparacion preoperatoria">
+      <button class="acc-trigger" onclick="toggle(this)">
+        <div class="acc-icon-box"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div class="acc-trigger-bottom">
+          <span class="acc-title">Prehabilitación</span>
+          <div class="acc-chevron"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+      </button>
+      <div class="acc-panel">
+        <div class="link-grid">
+          <div style="color:#8896b0;font-size:12px;padding:12px 4px;grid-column:1/-1;">Próximamente se añadirán recursos específicos de prehabilitación.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 naranja -->
+    <div class="acc-item c4" data-kw="recuperacion acelerada ERAS RICA cirugia adulto GERM ministerio">
+      <button class="acc-trigger" onclick="toggle(this)">
+        <div class="acc-icon-box"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+        <div class="acc-trigger-bottom">
+          <span class="acc-title">Recuperación acelerada</span>
+          <div class="acc-chevron"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+      </button>
+      <div class="acc-panel">
+        <div class="link-grid">
+          <a class="link-row span-link" href="https://www.sanidad.gob.es/profesionales/excelencia/docs/via-clinica-cirugia-adulto-rica-2021.pdf" target="_blank"><div class="l-accent a-amber"></div><span class="l-name">Vía Clínica de Recuperación Intensificada en Cirugía del Adulto (RICA) — Ministerio de Sanidad / GERM, 2021</span><span class="l-tag tag-amber">Nacional</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 azul cielo -->
+    <div class="acc-item c5" data-kw="seguridad medicacion quirofano ISMP OSTEBA autoevaluacion cuestionario symbaloo">
+      <button class="acc-trigger" onclick="toggle(this)">
+        <div class="acc-icon-box"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="acc-trigger-bottom">
+          <span class="acc-title">Seguridad</span>
+          <div class="acc-chevron"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+      </button>
+      <div class="acc-panel">
+        <div class="link-grid">
+          <a class="link-row" href="https://www.ismp.org/system/files/resources/2022-08/ISMP198-Periop-Guidelines-FINAL.pdf" target="_blank"><div class="l-accent a-sky"></div><span class="l-name">ISMP Guidelines for Safe Medication Use in Perioperative Settings, 2022</span><span class="l-tag tag-sky">ISMP</span></a>
+          <a class="link-row" href="https://www.euskadi.eus/contenidos/informacion/osteba_publicacion/eu_def/adjuntos/36_2018_OSTEBA_Gestioon_Medicamento_Bloque.pdf" target="_blank"><div class="l-accent a-sky"></div><span class="l-name">Gestión del medicamento en áreas quirúrgicas — Ministerio de Sanidad / OSTEBA, 2022</span><span class="l-tag tag-sky">Nacional</span></a>
+          <a class="link-row" href="https://symbaloo.com/out.do?smarkId=997207972&desktopId=1000008065259680" target="_blank"><div class="l-accent a-sky"></div><span class="l-name">Recursos seguridad de la medicación — Colección Symbaloo FAQUIR</span><span class="l-tag tag-sky">Colección</span></a>
+          <a class="link-row" href="https://apps.ismp-espana.org/v2/ficheros/CuestionarioV2.pdf" target="_blank"><div class="l-accent a-sky"></div><span class="l-name">Cuestionario de autoevaluación de la seguridad del sistema de medicación — ISMP España</span><span class="l-tag tag-sky">ISMP</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 dorado -->
+    <div class="acc-item c6" data-kw="infeccion sitio quirurgico profilaxis antibiotica ISQ PRIQ OINCIR SEIMC">
+      <button class="acc-trigger" onclick="toggle(this)">
+        <div class="acc-icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="acc-trigger-bottom">
+          <span class="acc-title">Tratamiento y prevención de infección</span>
+          <div class="acc-chevron"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+      </button>
+      <div class="acc-panel">
+        <div class="link-grid">
+          <a class="link-row" href="https://oincir.org/programa-priq-o/" target="_blank"><div class="l-accent a-gold"></div><span class="l-name">Programa PRIQ-O — Reducción de infección quirúrgica (OINCIR)</span><span class="l-tag tag-gold">Programa</span></a>
+          <a class="link-row" href="https://www.elsevier.es/es-revista-cirugia-espanola-36-articulo-resumen-ejecutivo-del-documento-consenso-S0009739X20301135" target="_blank"><div class="l-accent a-gold"></div><span class="l-name">Consenso SEIMC/AEC: profilaxis antibiótica en cirugía — Cir Esp, 2021</span><span class="l-tag tag-gold">Consenso</span></a>
+          <a class="link-row" href="https://www.symbaloo.com/out.do?smarkId=997208032&desktopId=1000008065259680" target="_blank"><div class="l-accent a-gold"></div><span class="l-name">Recursos profilaxis e infección quirúrgica — Colección Symbaloo FAQUIR</span><span class="l-tag tag-gold">Colección</span></a>
+          <a class="link-row" href="https://oincir.org/wp-content/uploads/2023/03/Resumen-Ejecutivo_PROGRAMA-DE-REDUCCION-DE-LA-INFECCION-QUIRURGICA.pdf" target="_blank"><div class="l-accent a-gold"></div><span class="l-name">Resumen ejecutivo: Programa de Reducción de la Infección Quirúrgica — OINCIR, 2023</span><span class="l-tag tag-gold">Resumen</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 rosa -->
+    <div class="acc-item c7" data-kw="dolor perioperatorio analgesia postoperatorio opioides multimodal ESRA WSES">
+      <button class="acc-trigger" onclick="toggle(this)">
+        <div class="acc-icon-box"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="acc-trigger-bottom">
+          <span class="acc-title">Dolor</span>
+          <div class="acc-chevron"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+      </button>
+      <div class="acc-panel">
+        <div class="link-grid">
+          <a class="link-row" href="https://www.elsevier.es/es-revista-revista-colombiana-anestesiologia-341-articulo-manual-practica-clinica-basado-evidencia-S0120334714001415" target="_blank"><div class="l-accent a-rose"></div><span class="l-name">Manual de práctica clínica basado en evidencia: manejo del dolor perioperatorio — Rev Col Anestesiología</span><span class="l-tag tag-rose">Manual</span></a>
+          <a class="link-row" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9494880/" target="_blank"><div class="l-accent a-rose"></div><span class="l-name">Postop. pain management in emergency surgery: WSES-GAIS-SIAARTI-AAST guidelines, 2022</span><span class="l-tag tag-rose">Guía</span></a>
+          <a class="link-row" href="https://www.tandfonline.com/doi/epdf/10.1080/24740527.2020.1724775?needAccess=true" target="_blank"><div class="l-accent a-rose"></div><span class="l-name">Consensus Statement: prescripción de analgesia al alta tras cirugía — Canadian J of Pain, 2020</span><span class="l-tag tag-rose">Consenso</span></a>
+          <a class="link-row" href="https://esra-spain.org/web/media/attachments/2024/02/21/libro-protocolos-pda-hospital.pdf" target="_blank"><div class="l-accent a-rose"></div><span class="l-name">Protocolos del Programa de Dolor Agudo (PDA) — ESRA España, 2024</span><span class="l-tag tag-rose">Protocolo</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08 teal -->
+    <div class="acc-item c8" data-kw="nauseas vomitos postoperatorios NVPO PONV antiemeticos consenso BMJ">
+      <button class="acc-trigger" onclick="toggle(this)">
+        <div class="acc-icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+        <div class="acc-trigger-bottom">
+          <span class="acc-title">Náuseas y vómitos</span>
+          <div class="acc-chevron"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+      </button>
+      <div class="acc-panel">
+        <div class="link-grid">
+          <a class="link-row" href="https://journals.lww.com/anesthesia-analgesia/fulltext/2014/01000/consensus_guidelines_for_the_management_of.13.aspx" target="_blank"><div class="l-accent a-teal"></div><span class="l-name">Consensus Guidelines for the Management of PONV — Anesthesia & Analgesia, 2014</span><span class="l-tag tag-teal">Consenso</span></a>
+          <a class="link-row" href="https://ebm.bmj.com/content/17/3/75" target="_blank"><div class="l-accent a-teal"></div><span class="l-name">Postoperative nausea and vomiting — Evidence-Based Medicine / BMJ, 2012</span><span class="l-tag tag-teal">Evidencia</span></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-brand">FAQUIR</div>
+  <div class="footer-copy">Grupo de Trabajo SEFH · Atención Farmacéutica al Paciente Quirúrgico · Actualización abril 2025</div>
+  <div class="footer-tag">SEFH · 2025</div>
+</footer>
+
+<script>
+function toggle(btn) {
+  const item = btn.closest('.acc-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+function filterSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  document.querySelectorAll('.acc-item').forEach(item => {
+    if (!q) { item.classList.remove('hidden'); return; }
+    const kw = (item.dataset.kw || '').toLowerCase();
+    const txt = item.innerText.toLowerCase();
+    item.classList.toggle('hidden', !kw.includes(q) && !txt.includes(q));
+  });
+}
+</script>
+</body>
+</html>
